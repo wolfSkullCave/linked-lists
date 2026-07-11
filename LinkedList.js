@@ -63,6 +63,14 @@ function createLinkedList() {
       }
     },
 
+    pop() {
+      if (!head) return undefined;
+
+      let currentNode = head;
+      head = head.nextNode;
+      return currentNode.value;
+    },
+
     print() {
       let current = head;
       let result = [];
