@@ -16,7 +16,7 @@ function createLinkedList() {
         head = newNode;
         tail = newNode;
       } else {
-        tail.next = newNode;
+        tail.nextNode = newNode;
         tail = newNode;
       }
 
@@ -30,7 +30,7 @@ function createLinkedList() {
         head = newNode;
         tail = newNode;
       } else {
-        newNode.next = head; // Point new node's next to the current head
+        newNode.nextNode = head; // Point new node's next to the current head
         head = newNode; // Update head to be the new node
       }
       size++;
@@ -45,12 +45,30 @@ function createLinkedList() {
       return undefined;
     },
 
+    get tail() {
+      if (tail) return tail.value;
+      return undefined;
+    },
+
+    at(index) {
+      if (index > size) return undefined;
+
+      let counter = 0;
+      let currentNode = head;
+
+      while (counter <= index) {
+        if (counter === index) return currentNode.value;
+        currentNode = currentNode.nextNode;
+        counter++;
+      }
+    },
+
     print() {
       let current = head;
       let result = [];
       while (current) {
         result.push(current.value);
-        current = current.next;
+        current = current.nextNode;
       }
       return result.join(" -> ");
     },
