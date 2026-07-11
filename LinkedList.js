@@ -40,6 +40,11 @@ function createLinkedList() {
       return size;
     },
 
+    get head() {
+      if (head) return head.value;
+      return undefined;
+    },
+
     print() {
       let current = head;
       let result = [];
