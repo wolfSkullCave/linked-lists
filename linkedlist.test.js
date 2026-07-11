@@ -1,6 +1,7 @@
 import { createLinkedList } from "./LinkedList.js";
 
 const list = createLinkedList();
+const emptyList = createLinkedList();
 
 test("append adds nodes to the end of the list", () => {
   list.append(10);
@@ -21,4 +22,16 @@ test("size() returns the total number of nodes in the list", () => {
 
 test("head should return the value of the first node in the list or undefined if the list is empty.", () => {
   expect(list.head).toBe(30);
+  expect(emptyList.head).toBe(undefined);
+});
+
+test("tail should return the value of the last node in the list", () => {
+  expect(list.tail).toBe(20);
+  expect(emptyList.tail).toBe(undefined);
+});
+
+test("at(index) should return the value of the node at the given index. If there is no node at the given index it should return undefined", () => {
+  expect(list.at(1)).toBe(10);
+  expect(list.at(2)).toBe(20);
+  expect(emptyList.at(1)).toBe(undefined);
 });
