@@ -35,3 +35,8 @@ test("at(index) should return the value of the node at the given index. If there
   expect(list.at(2)).toBe(20);
   expect(emptyList.at(1)).toBe(undefined);
 });
+
+test("pop() should remove the head node from the list and return its value. If used on an empty list, it should return undefined", () => {
+  expect(list.pop()).toBe(30);
+  expect(emptyList.pop()).toBe(undefined);
+});
