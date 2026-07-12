@@ -77,16 +77,34 @@ function createLinkedList() {
       return this.contains(value, currentNode.nextNode);
     },
 
-    findIndex(value){
+    findIndex(value) {
       let currentNode = head;
-      if(!currentNode) return -1;
-      
-      for(let i = 0; i <= size; i++){
-        if(currentNode.value === value)return i;
+      if (!currentNode) return -1;
+
+      for (let i = 0; i <= size; i++) {
+        if (currentNode.value === value) return i;
         currentNode = currentNode.nextNode;
       }
 
       return -1;
+    },
+
+    toString() {
+      let currentNode = head;
+      if (!currentNode) return "";
+      let result = [];
+
+      for (let i = 0; i <= size; i++) {
+        if (currentNode === null) {
+          result.push("null");
+          break;
+        } else {
+          result.push(`(${currentNode.value})`);
+          currentNode = currentNode.nextNode;
+        }
+      }
+
+      return result.join(" -> ");
     },
 
     print() {
