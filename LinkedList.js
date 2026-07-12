@@ -71,6 +71,12 @@ function createLinkedList() {
       return currentNode.value;
     },
 
+    contains(value, currentNode = head) {
+      if (!currentNode) return false;
+      if (currentNode.value === value) return true;
+      return this.contains(value, currentNode.nextNode);
+    },
+
     print() {
       let current = head;
       let result = [];
