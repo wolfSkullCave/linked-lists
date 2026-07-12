@@ -77,6 +77,18 @@ function createLinkedList() {
       return this.contains(value, currentNode.nextNode);
     },
 
+    findIndex(value){
+      let currentNode = head;
+      if(!currentNode) return -1;
+      
+      for(let i = 0; i <= size; i++){
+        if(currentNode.value === value)return i;
+        currentNode = currentNode.nextNode;
+      }
+
+      return -1;
+    },
+
     print() {
       let current = head;
       let result = [];
