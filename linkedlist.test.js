@@ -40,3 +40,8 @@ test("pop() should remove the head node from the list and return its value. If u
   expect(list.pop()).toBe(30);
   expect(emptyList.pop()).toBe(undefined);
 });
+
+test("contains(value) returns true if the passed in value is in the list and returns false otherwise.", () => {
+  expect(list.contains(20)).toBe(true);
+  expect(emptyList.contains(10)).toBe(false);
+});
