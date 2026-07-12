@@ -45,3 +45,10 @@ test("contains(value) returns true if the passed in value is in the list and ret
   expect(list.contains(20)).toBe(true);
   expect(emptyList.contains(10)).toBe(false);
 });
+
+test("findIndex(value) returns the index of the node containing the given value. If the value can’t be found in the list, it should return -1. If more than one node has a value matching the given value, it should return the index of the first node with the matching value.", () => {
+  list.append(20);
+  // console.log(list.print());
+  expect(list.findIndex(20)).toBe(1);
+  expect(emptyList.findIndex(10)).toBe(-1);
+});
