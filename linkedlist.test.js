@@ -52,3 +52,10 @@ test("findIndex(value) returns the index of the node containing the given value.
   expect(list.findIndex(20)).toBe(1);
   expect(emptyList.findIndex(10)).toBe(-1);
 });
+
+test("Convert the list into a string and preview it in the console.", () => {
+  expect(list.toString()).toBe("(10) -> (20) -> (20) -> null");
+  expect(emptyList.toString()).toBe("");
+
+  console.log(list.print());
+});
