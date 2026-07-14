@@ -56,6 +56,22 @@ test("findIndex(value) returns the index of the node containing the given value.
 test("Convert the list into a string and preview it in the console.", () => {
   expect(list.toString()).toBe("(10) -> (20) -> (20) -> null");
   expect(emptyList.toString()).toBe("");
+});
 
-  console.log(list.print());
+describe("Insert a new node into the list at a specified index without removing any existing nodes from the list.", () => {
+  test("throws RangeError if index is below 0 or above the list's size", () => {
+    expect(() => list.insertAt(-1, 99)).toThrow(RangeError);
+    expect(() => list.insertAt(-1, 99)).toThrow("Index: -1 is out of bounds");
+    expect(() => list.insertAt(list.size + 1, 42)).toThrow(RangeError);
+    expect(() => list.insertAt(list.size + 1, 42)).toThrow(
+      `Index: ${list.size + 1} is out of bounds`,
+    );
+  });
+
+  test("test insertAt(index, ...value)", () => {
+    list.insertAt(2, 30, 40);
+    expect(list.toString()).toBe(
+      "(10) -> (20) -> (20) -> (30) -> (40) -> null",
+    );
+  });
 });
