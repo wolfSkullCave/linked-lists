@@ -75,3 +75,15 @@ describe("Insert a new node into the list at a specified index without removing 
     );
   });
 });
+
+describe("Remove a node at a given index. If the given index is out of bounds (below 0 or greater than or equal to the list's size), throw a RangeError.", () => {
+  test("Throw a RangeError if index is out of bounds", () => {
+    expect(() => emptyList.removeAt(1)).toThrow(RangeError);
+  });
+
+  test("Test removeAt(index) method", () => {
+    list.removeAt(1);
+
+    expect(list.toString()).toBe("(10) -> (20) -> (30) -> (40) -> null");
+  });
+});
