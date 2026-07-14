@@ -105,6 +105,16 @@ function createLinkedList() {
       }
     },
 
+    removeAt(index) {
+      if (index < 0 || index >= size)
+        throw new RangeError(`Index: ${index} is out of bounds`);
+
+      let prev = head;
+      for (let i = 0; i < index - 1; i++) prev = prev.nextNode;
+      let current = prev.nextNode;
+      prev.nextNode = current.nextNode;
+    },
+
     toString() {
       let currentNode = head;
       if (!currentNode) return "";
