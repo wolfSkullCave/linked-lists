@@ -89,6 +89,22 @@ function createLinkedList() {
       return -1;
     },
 
+    insertAt(index, ...values) {
+      if (index < 0 || index > size)
+        throw new RangeError(`Index: ${index} is out of bounds`);
+
+      let prev = head;
+      for (let i = 0; i < index; i++) prev = prev.nextNode;
+
+      for (let v of values) {
+        const newNode = createNode(v);
+        newNode.nextNode = prev.nextNode;
+        prev.nextNode = newNode;
+        prev = newNode;
+        size++;
+      }
+    },
+
     toString() {
       let currentNode = head;
       if (!currentNode) return "";
