@@ -1,6 +1,7 @@
 {
   "name": "linked-lists",
   "version": "1.0.0",
+  "type": "module",
   "main": "main.js",
   "scripts": {
     "test": "jest --watch"
